@@ -129,9 +129,9 @@ _----8<----_[`> vi /etc/monit/monitrc`]_----8<----_
         basedir /var/lib/monit/events # set the base directory where events will be stored
         slots 100                     # optionally limit the queue size
 
-    set mail-format { from: do-not-reply@mailcoding.com }
+    set mail-format { from: do-not-reply@master-goggles.org }
 
-    set alert webmaster@mailcoding.com not on { instance, action }
+    set alert webmaster@master-goggles.org not on { instance, action }
 
     set httpd port 2812 and
       use address localhost  # only accept connection from localhost
