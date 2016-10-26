@@ -6,7 +6,7 @@ Install & configure Monit for checking MongoDB/web server status.
 - the Monit embedded http server is useful only if you want to issue monit commands from
   the command line (it uses HTTP to talk to the demon);
   seems that on some versions of Ubuntu it needs to be active to allow connections from
-  localhost (for instance, when lanunching: > monit status)
+  localhost (for instance, when lanunching: `$ monit status`)
 
 
 ### Install:
@@ -116,67 +116,45 @@ Useful after each modify to the config file:
 #### Monit config file examples:
 
 _----8<----_[`> vi /etc/monit/monitrc`]_----8<----_
+```
+# [...]
+  set daemon 180            # check services at 2-minute intervals
+    with start delay 120    # optional: delay the first check by 2-minutes
+# [...]
+  set logfile /var/log/monit.log
+# [...]
+  set mailserver localhost
+# [...]
+  set mail-format { from: monit@master-goggles.org }
+# [...]
+  set alert steve.alloro@gmail.com not on { instance, action }
 
-    set daemon 120            # check services at 2-minute intervals
-      with start delay 120    # optional: delay the first check by 2-minutes (by
+# [...]
+  check system localhost
+    group system
+    if memory usage > 85% then alert
+    if cpu usage (user) > 95% then alert
+    if cpu usage (system) > 50% then alert
 
-    set logfile /var/log/monit.log
-    set idfile /var/lib/monit/id
-    set statefile /var/lib/monit/state
-    set mailserver localhost
+# [...]
 
-    set eventqueue
-        basedir /var/lib/monit/events # set the base directory where events will be stored
-        slots 100                     # optionally limit the queue size
+# [Steve, 20150521] Apache 2:
+  check process apache2 with pidfile /run/apache2/apache2.pid
+    group server
+    start program = "/etc/init.d/apache2 restart" with timeout 30 seconds
+    stop program  = "/etc/init.d/apache2 stop"
 
-    set mail-format { from: do-not-reply@master-goggles.org }
+# [...]
 
-    set alert webmaster@master-goggles.org not on { instance, action }
+# [Steve, 20150521] MySql:
+  check process mysql with pidfile /run/mysqld/mysqld.pid
+    group database
+    start program = "/etc/init.d/mysql restart"
+    stop program = "/etc/init.d/mysql stop"
 
-    set httpd port 2812 and
-      use address localhost  # only accept connection from localhost
-      allow localhost        # allow localhost to connect to the server and
-    # allow admin:monit      # require user 'admin' with password 'monit'
-      allow @monit           # allow users of group 'monit' to connect (rw)
-      allow @root
-      allow @users readonly  # allow users of group 'users' to connect readonly
-
-    check system localhost
-      group system
-      if memory usage > 85% then alert
-      if cpu usage (user) > 95% then alert
-      if cpu usage (system) > 50% then alert
-
-    #
-    # Possible MongoDB config [Steve A., 20160114]
-    #
-    # => _**YET TO BE TESTED ON A STAGING SERVER**_ <=
-    #
-    check process mongod matching "/usr/bin/mongod"
-      group database
-      start program = "service mongod start"
-      stop  program = "service mongod stop"
-      if failed host 127.0.0.1 port 27017 protocol http
-        and request "/" with timeout 10 seconds then restart
-      if 5 restarts within 5 cycles then timeout
-
-    # ...Or, in case a PID/Lock file is available:
-    #
-    #  check process mongodb with pidfile /var/lib/mongodb/mongod.lock
-    #     group database
-    #     start program = "/etc/init.d/mongodb start"
-    #     stop  program = "/etc/init.d/mongodb stop"
-    #     if failed host 127.0.0.1 port 28017 protocol http
-    #       and request "/" with timeout 10 seconds then restart
-    #     if 5 restarts within 5 cycles then timeout
-
-    ###############################################################################
-    ## Includes
-    ###############################################################################
-    ##
-    ## It is possible to include additional configuration parts from other files or
-    ## directories.
-    #
-    include /etc/monit/conf.d/*
-
+# [...]
+```
 _----8<----_
+
+
+- AppArmor must not block mysql instances upon periodic check:see [this](https://blogs.oracle.com/jsmyth/entry/apparmor_and_mysql)
