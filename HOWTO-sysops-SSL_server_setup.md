@@ -1,0 +1,186 @@
+# HOWTO: SysOps: SLL server setup
+
+## Synopsis:
+Using and enabling HTTPS instead of the plain HTTP protocol requires:
+- using port _443_ instead of the standard web 80 & configure Apache2 accordingly;
+- having a valid SSL certificate associated to the running domain & server.
+
+If the SSL certificate is missing, you need to:
+- create a private key associated to the running domain & server;
+- create a CSR certificate request to send to the certified provider of the SSL certificate;
+- install on the server the private key file, the returned SSL certificate and, in most cases, an intermediate certificate.
+
+Giving the 2 or 3 files stored locally before the deploy, our `deploy:setup` Capistrano takes care of all the steps.
+
+
+
+### References:
+- [Apache2 HTTPS setup with Passenger](http://blog.miloot.com/blog/2013/10/25/how-to-setup-apache-with-passanger-plus-https-and-rails/)
+- [Using Passenger with optional SSL](http://makandracards.com/makandra/549-using-passenger-for-development-with-optional-ssl)
+- [Rackspace: generating a CSR Certificate Request](https://support.rackspace.com/how-to/generate-a-csr-with-openssl/)
+- [RapidSSL: generating a CSR Certificate Request](https://knowledge.rapidssl.com/support/ssl-certificate-support/index?page=content&id=SO13985)
+- [Most common SSL commands / debugging certificates](https://www.sslshopper.com/article-most-common-openssl-commands.html)
+- [Creating a self-signed certificate](http://httpd.apache.org/docs/2.0/ssl/ssl_faq.html#selfcert)
+- [How to install Apache2 certificates](https://www.ssl247.it/kb/ssl-certificates/install)
+
+
+
+## Scripted setup:
+
+Assuming the server on which the certificate does not have any previous SSL certificate to be renewed, what follows is the setup procedure from scratch.
+If a previous SSL certificate has already been obtained on the same machine, allegedly the CSR Certificate request file to send to the SSL cert provider should be the same (so keep this file safe somewhere).
+
+
+### 1. Private Server Key generation
+
+Generate the private key at 2048 bit for the remote server by typing:
+
+    $ root@europametal:/etc/apache2/cert# openssl genrsa -out ./mailcoding.com.key 2048
+    Generating RSA private key, 2048 bit long modulus
+    ...+++
+    ...........................................................................................................................................................................+++
+    e is 65537 (0x10001)
+
+
+    $ root@europametal:/etc/apache2/cert# cat mailcoding.com.key
+    -----BEGIN RSA PRIVATE KEY-----
+    MIIEowIBAAKCAQEAs9XFSA8MvOT8WS6Bqp961/92uB0X4ucRRFZXcCSFwPSWIKVm
+        [...snip...]
+    LJ0XoQDfk8oU/o4KSIZCLFefkbNhBiiShKAaKeKdGeg5tofgip0w
+    -----END RSA PRIVATE KEY-----
+
+
+
+### 2. CSR Certificate Request generation
+
+Generate a CSR certificate request by typing:
+
+    $ root@europametal:/etc/apache2/cert# openssl req -new -sha256 -key ./mailcoding.com.key -out ./mailcoding.com.csr
+    You are about to be asked to enter information that will be incorporated
+    into your certificate request.
+    What you are about to enter is what is called a Distinguished Name or a DN.
+    There are quite a few fields but you can leave some blank
+    For some fields there will be a default value,
+    If you enter '.', the field will be left blank.
+    -----
+    Country Name (2 letter code) [AU]:IT
+    State or Province Name (full name) [Some-State]:Modena
+    Locality Name (eg, city) []:Modena
+    Organization Name (eg, company) [Internet Widgits Pty Ltd]:Mailcoding Srl
+    Organizational Unit Name (eg, section) []:
+    Common Name (e.g. server FQDN or YOUR name) []:www.mailcoding.com
+    Email Address []:info@mailcoding.com
+
+    Please enter the following 'extra' attributes
+    to be sent with your certificate request
+    A challenge password []:
+    An optional company name []:Mailcoding Srl
+
+
+    $ root@europametal:/etc/apache2/cert# cat mailcoding.com.csr
+    -----BEGIN CERTIFICATE REQUEST-----
+    MIIC7jCCAdYCAQAwgYkxCzAJBgNVBAYTAklUMQ8wDQYDVQQIDAZNb2RlbmExDzAN
+        [...snip...]
+    tsLJ3S21xfXVVc6rAhRV+mb15LttxQZMI8pxM5E+M5XCwg==
+    -----END CERTIFICATE REQUEST-----
+
+
+
+#### CSR Certificate verification
+
+Perform a verification of the generated CSR certificate by typing:
+
+    $ root@europametal:/etc/apache2/cert# openssl req -noout -text -in ./mailcoding.com.csr
+    Certificate Request:
+        Data:
+            Version: 0 (0x0)
+            Subject: C=IT, ST=Modena, L=Modena, O=Mailcoding Srl, CN=www.mailcoding.com/emailAddress=info@mailcoding.com
+            Subject Public Key Info:
+                Public Key Algorithm: rsaEncryption
+                    Public-Key: (2048 bit)
+                    Modulus:
+                        00:b3:d5:c5:48:0f:0c:bc:e4:fc:59:2e:81:aa:9f:
+        [...snip...]
+                        ba:ed:3c:83:76:57:e1:c9:96:1f:f6:c5:95:be:54:
+                        1d:37
+                    Exponent: 65537 (0x10001)
+            Attributes:
+                unstructuredName         :unable to print attribute
+        Signature Algorithm: sha256WithRSAEncryption
+             7c:cc:30:51:33:8f:1a:6c:b3:74:54:d6:b9:42:96:24:95:53:
+        [...snip...]
+             02:14:55:fa:66:f5:e4:bb:6d:c5:06:4c:23:ca:71:33:91:3e:
+             33:95:c2:c2
+
+
+
+### 3. Obtain the actual SSL Certificate
+
+As a backup strategy, copy the 2 certificates locally on the deploy workstation (assuming the local path exist and is correct) with a simple `scp`:
+
+_[Local]_
+
+    $ cd ~/projects/mailcoding.docs/.secrets_and_sensible_stuff/SSL_certs
+    $ scp root@<REMOTE_SERVER_IP>:/etc/apache2/cert/* .
+
+Copy the contents of just the public CSR certificate request file and paste them in the form for the renewal request.
+Once the renewal or a new subscription has been obtained, copy the attached files in the same directory of the locally stored CSR & KEY file.
+
+Verify that the file names inside the configuration for the deploy context are all valid. Check out, for instance `config/deploy/production.rb`.
+The Capistrano `deploy:setup` recipe will take care of all the rest.
+
+
+
+### 4. Rebuild Apache2 configuration
+
+Rebuild the Apache2 configuration with the dedicated Capistrano recipe:
+
+    $ ROLES=web cap production deploy:setup
+
+This will recreate all the required setup files and directory structure on the remote server configured with the values contained inside the `config/deploy/production.rb` file (including the remote Apache2 configuration file).
+If the server port parameter inside the Capistrano configuration file is configured as "443", in addition to regenerate a new configuration, the script will:
+
+- set the proper parameters to point to the certificate files;
+- check for missing certificate files on the remote server;
+- install any missing certificate by upload any missing file from the local path specified in the Capistrano configuration file to the desired remote directory.
+
+In case of errors, check the values inside the "production.rb" script to verify the validity of any pathnames.
+(Since a lot of stuff is accessed & pre-configured locally, the deploy configuration should be customized for each workstation that has to deploy to the remote server.)
+
+
+### 5. Finishing touches and Apache2 restart
+
+Make sure the Apache `autoindex` module is disabled, or HTTP traffic will show in plain sight the contents of the site:
+
+    $ a2dismod autoindex
+
+Make sure there an Apache2 section for permanent redirect in its configuration, to redirect all insecure traffic to the secured 443 port:
+(This is also currently added automatically by the Capistrano recipe.)
+
+-----8<----- [vi /etc/apache2/enabled-sites/mailcoding.conf]
+
+    # [...]
+
+    <VirtualHost *:80>
+        ServerName www.mailcoding.com
+        Redirect permanent / https://www.mailcoding.com/
+     </VirtualHost>
+
+     # [...]
+
+-----8<-----
+
+When editing the configuration by hand, test validate its syntax with:
+
+    $ apachectl configtest
+
+
+If everything is ok, restart Apache service to switch to the newly generated configuration:
+
+    $ service apache2 restart
+
+In case of errors, check both the error log files (web server & app server):
+- Apache2: typically, `$ tail /var/log/apache2/error.log -n 50`
+- Passenger/Rails: typically, `$ tail /var/www/mailcoding.com/current/log/error.log -n 50`
+
+If everything is properly configured, by requesting something like "http://www.mailcoding.com/users/sign_in" you should find yourself redirected to "https://www.mailcoding.com/users/sign_in" instead.

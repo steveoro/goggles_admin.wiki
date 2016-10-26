@@ -1,1 +1,65 @@
-Welcome to the goggles_admin wiki!
+# Index
+
+Goggles framework Wiki components:
+
+- [Core engine README](https://github.com/steveoro/goggles_core/blob/master/README.md)
+- [Main client app README](https://github.com/steveoro/goggles/blob/master/README.md)
+- [Admin app README](https://github.com/steveoro/goggles_admin/blob/master/README.md)
+
+
+
+## Dev-related HOW-TOs:
+
+- [Framework project architecture](HOWTO-dev-framework_architecture) provides a bird's eye view of the whole framework and its repos.
+- [Generic Dev & TDD environment setup](HOWTO-dev-generic_dev_environment) covers basic set-up and workflow for contributing developers.
+- [Git usage](HOWTO-dev-git) enlists some of the most common usages for git, as well as some more difficult to remember.
+- [Ruby version Manager, RVM](HOWTO-dev-RVM), because managing different projects and repos without a version manager would be really messy.
+- [Guard & Zeus setup and usage](HOWTO-dev-Guard_and_Zeus), which together allow a quick, continuous running suite of tests/specs in the background.
+- [Supporting Rails tasks](HOWTO-dev-rake) describes some of the additional rake/rails tasks that we use for internal management automation.
+
+
+### Admin / Maintenance:
+
+- _Main client web-app_
+    - [Maintenance mode toggle](HOWTO-maintenance)
+    - [Deploy (recurrent)](HOWTO-deployment)
+    - [Deploy just the DB data ("DB rolling update")](HOWTO-db-rolling_update)
+    - [Use delayed_jobs with queues](HOWTO-delayed_jobs) _(Not currently in use)_
+
+- _Data-update recurrent jobs_
+    - [New academic year/seasons creation](HOWTO-new_year_seasons_creation)
+    - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
+    - [Data-import](HOWTO-data_import)
+    - [DB diffs apply](HOWTO-db-manual_diffs_apply)
+    - [Compute "50-special" ranking for CSI Championship](HOWTO-calculate_50special_ranking)
+    - [Update "Goggle-Cup" data](HOWTO-update_goggle_cup)
+
+
+
+## Low-level stuff:
+
+- [A collection of useful DB queries](HOWTO-db_queries)
+- [Gather/dump remote "daily diffs"](HOWTO-db-remote_daily_diff_dump)
+- [Manual DB diffs apply](HOWTO-db-manual_diffs_apply)
+
+
+
+## SysOps / DevOps-related HOW-TOs:
+
+- [Crontab setup](HOWTO-sysops-crontab)
+- [SSH keys setup](HOWTO-sysops-ssh_keys)
+
+ _WARNING: EVERYTHING DOWN BELOW NEEDS AN UPDATE. RE-CHECK INFO SOURCES AND UPDATE IT_
+
+- [Full server setup](HOWTO-sysops-step_by_step_full_server_setup), step-by-step guide
+    1. installation ["essentials"](HOWTO-sysops-server_setup_step_01)
+    2. set-up for [SSH password-less access](HOWTO-sysops-server_setup_step_02)
+        2.1. [GitHub SSH key-based access](HOWTO-sysops-server_setup_step_02_1)
+    3. [Mailer config (_Postfix_)](HOWTO-sysops-server_setup_step_03)
+    4. [Web server (_Apache2_) config](HOWTO-sysops-step_by_step_full_server_setup#apache2)
+    5. MySQL setup & configuration _(TODO/UPDATE)_
+    6. [_RVM_ install & config](HOWTO-sysops-server_setup_step_06)
+    7. [_Passenger_ install & config](HOWTO-sysops-server_setup_step_07) (as actual app server)
+    8. ["Cold" deploy, recurrent deploys & "finishing touches"](HOWTO-sysops-step_by_step_full_server_setup#cold_deploy)
+    9. [Crontab, recurrent job setup](HOWTO-sysops-crontab)
+   10. [Monit, process monitoring](HOWTO-sysops-monit)
