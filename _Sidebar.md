@@ -1,1 +1,1 @@
-Sidebar (TODO)
+Any custom sidebar (TODO)
