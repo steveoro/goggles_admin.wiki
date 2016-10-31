@@ -3,10 +3,8 @@ Install & configure Monit for checking MongoDB/web server status.
 
 - see: [D.O. tutorial on Monit](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-monit)
 - see: [Monit documentation](https://mmonit.com/monit/documentation/monit.html)
-- the Monit embedded http server is useful only if you want to issue monit commands from
-  the command line (it uses HTTP to talk to the demon);
-  seems that on some versions of Ubuntu it needs to be active to allow connections from
-  localhost (for instance, when lanunching: `$ monit status`)
+- the Monit embedded http server is _needed_ especially if you want to issue monit commands from
+  the command line (it uses HTTP to talk to the demon): for instance, when lanunching: `$ monit status` or `$ monit summary`
 
 
 ### Install:
@@ -125,9 +123,19 @@ _----8<----_[`> vi /etc/monit/monitrc`]_----8<----_
 # [...]
   set mailserver localhost
 # [...]
+  set eventqueue
+      basedir /var/lib/monit/events # set the base directory where events will be stored
+      slots 100                     # optionally limit the queue size
+# [...]
   set mail-format { from: monit@master-goggles.org }
 # [...]
   set alert steve.alloro@gmail.com not on { instance, action }
+
+# Local httpd server for status reporting:
+ set httpd port 2812 and
+     use address localhost  # only accept connection from localhost
+     allow localhost        # allow localhost to connect to the server and
+#     allow admin:monit      # require user 'admin' with password 'monit'
 
 # [...]
   check system localhost
