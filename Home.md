@@ -22,8 +22,8 @@ Goggles framework Wiki components:
 
 - _Main client web-app_
     - [Maintenance mode toggle](HOWTO-maintenance)
-    - [Deploy (recurrent)](HOWTO-deployment)
-    - [Deploy just the DB data ("DB rolling update")](HOWTO-db-rolling_update)
+    - *[Deploy (recurrent)](HOWTO-deployment)*, _updated: 2016-10-31_
+    - *[Deploy just the DB data ("DB rolling update")](HOWTO-db-rolling_update)*, _updated: 2016-10-31_
     - [Use delayed_jobs with queues](HOWTO-delayed_jobs) _(Not currently in use)_
 
 - _Data-update recurrent jobs_
