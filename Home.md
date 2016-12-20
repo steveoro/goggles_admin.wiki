@@ -48,6 +48,7 @@ Goggles framework Wiki components:
 
 - [Crontab setup](HOWTO-sysops-crontab)
 - [SSH keys setup](HOWTO-sysops-ssh_keys)
+- [Log analysis](HOWTO-sysops-log_analysis)
 
  _WARNING: EVERYTHING DOWN BELOW NEEDS AN UPDATE. RE-CHECK INFO SOURCES AND UPDATE IT_
 
