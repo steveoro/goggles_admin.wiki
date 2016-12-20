@@ -38,7 +38,7 @@ Copy the log files locally with:
 
 
 
-#### GoAccess: _(local)_
+### GoAccess: _(local)_
 
 Requires the dev packages for `ncurses` and the `geo-ip` location library (which must be installed previously via package manager).
 
@@ -65,7 +65,7 @@ The report is divided in sections and easily browsable using `TAB` or the cursor
 
 
 
-#### `request-log-analyzer`: _(local)_
+### `request-log-analyzer`: _(local)_
 
 Install (out of the project bundle):
 
