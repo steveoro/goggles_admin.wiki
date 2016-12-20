@@ -79,4 +79,4 @@ Execute and get a quick report on the Bash shell:
   $ request-log-analyzer production.log
 ```
 
-![Science, bitch!](http://gph.is/292UqJF)
+![Science, bitch!](https://media.giphy.com/media/kz9wuY3MIuOru/giphy.gif)
