@@ -38,25 +38,31 @@ $ cap ocean_master db:remote:dump_upload from=/home/steve/Projects_AptanaS3/gogg
   3. Copy backup into repo (from local backup dir to `goggles_admin:/db/dump`)
 
   4. Rebuild local prod DB:
+
      `$ zeus rake db:rebuild_from_dump from=production to=production`
 
   5. Prod DB: manual DB update (toggle maintenance off, clear sessions...)
 
   6. Run migrations:
+
      `$ RAILS_ENV=production bundle exec rake db:migrate`
 
   7. Diff apply (when required):
+
      `$ zeus rake db:diff_apply`
 
   7.1 Store meeting invitation in production (when required). For example:
+
      `$ RAILS_ENV=production bundle exec rake db:store_meeting_invitation meeting_id=<meeting_id> file=<full_path_to_file> warm_up=14:15 begin=15:00 day_part=P`
 
   8. Commit + Push
 
   9. DEPLOY:
+
      `$ ROLES=app cap ocean_master deploy`
 
   10. Cache rebuild:
+
      `$ RAILS_ENV=production bundle exec rake cache:rebuild user_email=<user_email> user_pwd=<user_password>`
 
 
@@ -76,6 +82,7 @@ The role required is just _`app`_. (No _`db`_ or _`web`_)
 2. **Deploy step**
 
    Deploy the current version with Capistrano:
+
     `$ ROLES=app cap ocean_master deploy`
 
    At the end of the deployment, all db:sessions and tmp/cache will be cleared out
@@ -84,7 +91,9 @@ The role required is just _`app`_. (No _`db`_ or _`web`_)
 3. **Newslog update with Maintenance off** _(NOT USED ANYMORE)_
 
     Create an additional, standard news-log row to notify the users of the update:
+
     `$ ROLES=app cap ocean_master remote:rake`
+
     _(wait for console prompt)_
 
     `$ RAILS_ENV=production build:news_log build:maintenance mode=0`
