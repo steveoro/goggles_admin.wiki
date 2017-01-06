@@ -97,3 +97,21 @@ The role required is just _`app`_. (No _`db`_ or _`web`_)
 
    `$ RAILS_ENV=production bundle exec rake cache:rebuild user_email=<user_email> user_pwd=<user_password>`
 
+
+### Standard deploy with assets re-compilation:
+
+An asset is anything stored under `app/assets` and, as you should know, it needs a precompiled timestamp to be cached and retrieved correctly. Javascript and CSS files are actually compiled into single files, while graphic assets just get a timestamp useful for cache identification.
+
+The standard, plain-vanilla deploy script, without assets precompilation commented out, invokes the precompilation upon each deploy. This can be quite tedious, even if the script itself is quite smart to recognize which assets are in need of timestamp precompilation, due to the long time required to reload the Rails environment even if the `assets:precompile` task does nothing. This is particularly excruciating when deploying on multiple servers.
+
+The way out is to remove or comment-out the blind assets precompilation default task, and invoke the precompilation only when some of the assets have actually changed.
+
+Simply put: launch the `remote:assets_precompile` Capistrano task at the end of each deploy in which some of the assets have changed.
+
+Follow the same steps as the "Standard deploy", but when deploying on step 2 (see above), change the command like this:
+
+2. **Deploy**
+   Deploy the current version with Capistrano with remote asset precompilation:
+    `$ ROLES=app cap ocean_master deploy remote:assets_precompile`
+
+The rest of the procedure is the same.
