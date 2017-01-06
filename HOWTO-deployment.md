@@ -60,16 +60,21 @@ $ cap ocean_master db:remote:dump_upload from=/home/steve/Projects_AptanaS3/gogg
      `$ RAILS_ENV=production bundle exec rake cache:rebuild user_email=<user_email> user_pwd=<user_password>`
 
 
+***
+
+
 ### Standard deploy:
 
 The role required is just _`app`_. (No _`db`_ or _`web`_)
 
-1. **Maintenance**
+1. **Maintenance step**
+
    Toggle Maintenance mode ON (see proper HOWTO).
    It can be done in a couple of ways with Capistrano, or directly setting the
    proper flag into the production DB.
 
-2. **Deploy**
+2. **Deploy step**
+
    Deploy the current version with Capistrano:
     `$ ROLES=app cap ocean_master deploy`
 
@@ -77,13 +82,15 @@ The role required is just _`app`_. (No _`db`_ or _`web`_)
    automatically before the usual Apache server restart.
 
 3. **Newslog update with Maintenance off** _(NOT USED ANYMORE)_
+
     Create an additional, standard news-log row to notify the users of the update:
     `$ ROLES=app cap ocean_master remote:rake`
     _(wait for console prompt)_
 
     `$ RAILS_ENV=production build:news_log build:maintenance mode=0`
 
-4. **Cache rebuild**
+4. **Cache rebuild step**
+
    Wait at least 2-4 minutes and force a cache rebuild with the dedicated local rake
    task. This will perform several remote server requests to initialize the cache
    with the most common searched pages.
@@ -98,6 +105,9 @@ The role required is just _`app`_. (No _`db`_ or _`web`_)
    `$ RAILS_ENV=production bundle exec rake cache:rebuild user_email=<user_email> user_pwd=<user_password>`
 
 
+***
+
+
 ### Standard deploy with assets re-compilation:
 
 An asset is anything stored under `app/assets` and, as you should know, it needs a precompiled timestamp to be cached and retrieved correctly. Javascript and CSS files are actually compiled into single files, while graphic assets just get a timestamp useful for cache identification.
@@ -110,8 +120,10 @@ Simply put: launch the `remote:assets_precompile` Capistrano task at the end of 
 
 Follow the same steps as the "Standard deploy", but when deploying on step 2 (see above), change the command like this:
 
-2. **Deploy**
+2. **Deploy step**
+
    Deploy the current version with Capistrano with remote asset precompilation:
+
     `$ ROLES=app cap ocean_master deploy remote:assets_precompile`
 
 The rest of the procedure is the same.
