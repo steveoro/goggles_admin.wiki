@@ -1,33 +1,38 @@
 ## HOWTO: create new year seasons:
 
-This is the set of operation to be performed to manage new year seasons.
+This is what is needed to recreate the new seasons at the beginning of each sporting year.
+At the moment we will only consider FIN and CSI Championships-type Seasons.
+We will also track the "goggle-cups" internal championships too.
+Each step will generate a dedicated SQL/diff dump file that has to be applied to the production dump.
 
-At the moment we will consider only FIN and CSI seasons.
+### Steps:
 
-We will track the "goggle cups" management too.
+#### _FIN Championship_
 
-All the operation will produce sql dump file to be applied to the production dump.
+- Clone a similar old season using the dedicated rake task
+- Create/update the base/reference timings table `time_standards` manually (this is the only possible way at the moment, since the data source comes from a PDF file)
+- Update manually the meetings calendar, editing all the Meeting-related information on the database (same as above, this is the only way at the moment).
 
-#### Steps:
 
-  FIN
-  - Duplicazione analoga della stagione passata con apposito task
-  - Creazione della tabella dei tempi base a manella, che al momento in natura esiste solo in formato PDF...
-  - Aggiornamento del calendario con le novità/correzioni/soppressioni, a manella
+#### _CSI Championship_
 
-  CSI
-  - Duplicazione analoga della stagione passata
-  - Creazione della tabella dei tempi base con l'apposito task (che andrà verificato alla luce delle novità infrastrutturali)
-  - Revisione dei dati in funzione del nuovo regolamento a manella (che per fortuna quest anno non introduce particolari novità e si limita a sopprimere i fottuti 50 special)
+- Clone a similar old season using the dedicated rake task
+- Create/update the base/reference timings table `time_standards` with the dedicated rake task (check it before using it, since each year the Championship details are renegotiated).
+- Remember to always review data manually, due to changing regulations.
 
-  Ober Ferrari
-  - Creazione tempi base OberCup con l'apposito task (che andrà verificato alla luce delle novità infrastrutturali)
-  - Inserimento tesserati 2016/2017 a manella per dare ganzness alle pagine del team
 
-  I task purtroppo sono una tantum annuali e quindi ogni volta che li si va ad eseguire si potrebbero avere grame sorprese :confused:
+#### _Goggle-Cup:_ Team 'CSI Ober Ferrari' (Ober-Cup)
 
-  I tempi base FIN li gestisco con dei gran fogli di calcolo, macro, sostituzioni... roba da galera, oltre che da perdita della vista
+- Create/update the base/reference timings table `goggle_cup_standards` with the dedicated rake task (check it before using it, since each year the Championship details are renegotiated).
+- Create/update manually new year badges to enable data reference inside each Team radio pages.
 
-  Un giorno bisognerà che diventiamo amici di qualcuno che gestisce un qualche database FIN
+All tasks have a yearly frequence and thus prone to failures and surprises from year to year. :confused:
+All base times are currently managed by Leega using various spreadsheets, macros and stuff like that.
 
- 
+
+***
+
+
+#### *_TODO_*
+
+In the future, we surely need some kind of relationship with someone who's managing a FIN Database in order to exchange more data.
