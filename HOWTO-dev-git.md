@@ -38,6 +38,7 @@ $ git branch -v -a
 $ git checkout -b test origin/<feature_or_branch_name>
 ```
 
+
 ### _BASICS:_ Stage everything & commit
 
 To add everything to staging area (before commit):
@@ -49,6 +50,7 @@ To add everything to staging area (before commit):
 ### _BASICS:_ create & push to _remote_ _tracking_ branches
 
 Either the branch already exists (let's say, case **B**) or it has to be created by a `push` (case **A**).
+
 
 #### Case A: creating a local branch & pushing to a _new_ _remote_ branch
 
@@ -75,12 +77,34 @@ Either the branch already exists (let's say, case **B**) or it has to be created
 
 
 
-
 ### _BASICS:_ Push your commits to the correct origin
 
 Assuming we have a remote origin `origin`, to push the `master` branch onto the remote server, simply do a:
 
     $ git push -u origin master
+
+
+
+### _BASICS:_ Changing branch during edits or during merge conflicts (_"stashing"_ changes):
+
+Unresolvable merge conflicts? Someone asked you to edit that file on another branch while you're in the middle of your work on the current branch and you simply cannot commit the current changes due to [_insert whatever reason you got_]? Just _stash away_ your changes and restore (or delete them) later on!
+
+For ref.: [stashing your changes](http://gitready.com/beginner/2009/01/10/stashing-your-changes.html)
+
+To stash all the pending changes, just `add` them to the staging area and invoke `stash`:
+
+```
+$ git add .
+$ git stash
+```
+
+When the changes are stashed away, you can change branch (via `checkout`), delete the messed-up branch with the stashed changes if it's the case, or do anything else on another branch.
+
+The stash can be restored later on with a simple `$ git stash apply`.
+To enlist all the stored stashes, use `$ git stash list`.
+To erase just a single stash, use `$ git stash drop <stash_id>`.
+To clear all the stash area, use `$ git stash clear`.
+
 
 
 ### _BASICS:_ Cherry-picking some commits from a remote "sandbox" repo
