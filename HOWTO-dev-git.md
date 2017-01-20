@@ -28,6 +28,16 @@ origin in `<https_github_url>`:
     $ git clone <https_github_url>
 
 
+### _BASICS:_ Pull a new, remote branch (non-existing locally):
+
+To create a new _local branch_ based upon an already existing _remote branch_, first get the updated list of branches from the `origin`, using `fetch`. Then list the branch names with `branch -a` and, finally, switch to the new local branch via `checkout`:
+
+```
+$ git fetch origin
+$ git branch -v -a
+$ git checkout -b test origin/<feature_or_branch_name>
+```
+
 ### _BASICS:_ Stage everything & commit
 
 To add everything to staging area (before commit):
@@ -44,7 +54,7 @@ Either the branch already exists (let's say, case **B**) or it has to be created
 
 1.1 Create a local branch to a non-yet existing _remote_ branch:
 
-    $ git checkout -b f_name
+    $ git checkout -b <feature_or_branch_name>
 
  _[...​edits + commit​...]_
 
