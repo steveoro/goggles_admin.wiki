@@ -101,8 +101,11 @@ $ git stash
 When the changes are stashed away, you can change branch (via `checkout`), delete the messed-up branch with the stashed changes if it's the case, or do anything else on another branch.
 
 The stash can be restored later on with a simple `$ git stash apply`.
+
 To enlist all the stored stashes, use `$ git stash list`.
+
 To erase just a single stash, use `$ git stash drop <stash_id>`.
+
 To clear all the stash area, use `$ git stash clear`.
 
 
