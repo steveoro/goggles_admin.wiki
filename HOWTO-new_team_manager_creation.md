@@ -26,14 +26,14 @@ Thus, it's imperative to rename the output diff file properly, in order to refle
 
 #### Example
 
-A user named "jhonny@whatever.org" requires for him the team-manager status update.
+A user named "johnny@whatever.org" requires for him the team-manager status update.
 The user exists only on the production DB.
 
 Inside the _Admin_ project root dir, simply run:
 
 
 ```
-$ RAILS_ENV=production rake db:team_manager email=jhonny@whatever.org
+$ RAILS_ENV=production rake db:team_manager email=johnny@whatever.org
 ```
 
 The rake task will create the _DB-diff_ file in the output/log directory.
