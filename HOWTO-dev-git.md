@@ -35,7 +35,7 @@ To create a new _local branch_ based upon an already existing _remote branch_, f
 ```
 $ git fetch origin
 $ git branch -v -a
-$ git checkout -b test origin/<feature_or_branch_name>
+$ git checkout -b <local_branch_name> origin/<feature_or_branch_name>
 ```
 
 
