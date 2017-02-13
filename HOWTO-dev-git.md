@@ -146,6 +146,30 @@ The UI works similarly to `less`, support `h` for "help" and `q` for "quit". Sel
 Exit with "q" and push the committed changes.
 
 
+
+### _ADVANCED:_ overwrite `master` branch with another containing a new reference implementation
+
+Assuming `master` and `new_implementation` are local branches already synchronized with their remote counterpart,
+that no pending changes are staged, and that a possible backup branch (with a remote counterpart) has already been created for `master`, proceed like this:
+
+```
+$ git checkout new_implementation
+$ git merge --strategy=ours master    # keep the content of this branch, but record a merge
+$ git checkout master
+$ git merge new_implementation        # fast-forward master up to the merge
+```
+
+If you want your history to be a little clearer, I'd recommend adding some information to the merge commit message to make it clear what you've done. Change the second command line to:
+
+```
+git merge --strategy=ours --no-commit master
+git commit                             # add information to the template merge message
+```
+
+Then push the changes to remote.
+
+
+
 ### _DANGEROUS:_ Delete a local or remote branch (**DESTRUCTIVE!**)
 
 To delete a _local_ branch
