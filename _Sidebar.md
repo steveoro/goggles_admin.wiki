@@ -8,7 +8,7 @@
 - _Main client web-app_
     - **[Maintenance mode toggle](HOWTO-maintenance)**
     - **[Recurrent Deploy (app-only)](HOWTO-deployment)**
-    - **[Data-Deploy ("DB rolling update")](HOWTO-db-rolling_update)**
+    - **[Data-Deploy (auto + manual)](HOWTO-db-rolling_update)**
 
 - _Data-update recurrent jobs_
     - ['Team-manager enable' task for an existing user](HOWTO-new_team_manager_creation)
