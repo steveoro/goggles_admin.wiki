@@ -16,6 +16,6 @@
     - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
     - [Data-import](HOWTO-data_import)
 
-    - [Manual DB diffs apply](HOWTO-db-manual_diffs_apply)  (_OBSOLETE_)
-    - [Compute "50-special" ranking for CSI Championship](HOWTO-calculate_50special_ranking)
+    - [Manual DB diffs apply](HOWTO-db-manual_diffs_apply) (_OBSOLETE_)
+    - [Compute "50-special" ranking for CSI Championship](HOWTO-calculate_50special_ranking) (_OBSOLETE_)
     - [Update "Goggle-Cup" data](HOWTO-update_goggle_cup)
