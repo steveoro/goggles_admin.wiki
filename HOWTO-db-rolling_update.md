@@ -1,32 +1,88 @@
-## HOWTO: do a DB data update
+# HOWTO: perform a DB Data-deploy
 
 ...Or how to perform a local *rolling update* of the production DB data with an update
 on the remote Server without losing your mind.
 
-_(This was previously called: a "rolling update". It includes also the _"DB-diff"-apply_ phase)_
+_(This was previously called: a "rolling update". It includes also the "DB-diff apply" phase)_
 
 
-### Synopsis:
+## Synopsis:
 
-The DB-data update is essentially done by a single task, `db:remote:dump_upload`. This is now done separately from app source updates, since these two aspects are now completely decoupled in the current framework.
+The update of the data is now done separately from any app source updates, since these two aspects are now completely decoupled in the current framework.
 
-_Before_ each data update, the DB Server needs to be put into maintenance mode to avoid any data misalignment.
+The DB data-only update can be performed essentially in two ways:
 
-After having a "frozen" DB server (in maintenance), a single task can copy locally the data to be updated (`db:remote:sql_dump`).
+*1.* _**Remotely**_ and _on-the-fly_, using the dedicated Capistrano task `remote:db_diff_apply`, but _only if no DB migrations are pending_.
 
-It is then possible to edit, adjust the data, even manually, recreate a dump and upload-it to the destination server with the `db:remote:dump_upload` task cited above, which will restart also the application and clear its cache.
+*2.* _**Locally**_, with a lot of steps done by hand, and ended with the Capistrano task `db:remote:dump_upload` which does a lot of stuff by itself, regarding cache clearing, app restart and so on, just to ensure app synchronization with any new database structure.
+
+When using the 2nd manual method, since the procedure takes more time, the DB Server needs to be put into maintenance mode to avoid any data misalignment. With a "frozen" DB server (in maintenance), the Cap task `db:remote:sql_dump` copies locally the data to be updated. It is then possible to edit, adjust the data, even manually with single queries, recreate a dump and upload-it to the destination server with the `db:remote:dump_upload` task cited above, which will also restart the application after clearing its cache.
+
+Remember that:
+
+- all Capistrano tasks need to be run in the _Main_ web app project root (that is `goggles`, since it's the only one currently being deployed)
+
+- all admin-related Rake tasks need to be run in the _Admin_ app project root ('goggles_admin', and it's the only place were the current DB dumps get stored and updated - besides any backup stored elsewhere in `goggles.docs`)
 
 
 ***
 
 
-### Phase-0: Have a list of local _DB-diffs_, having opinionated attributes.
+## Remote/automatic DB-Diff apply (_on-the-fly_ data-update, a.k.a. "Alien Data-deploy")
+
+If no DB migrations are pending, this is the way to go.
+
+This method applies all pending changes (internally called by us "DB-diffs"), stored in the predefined directory, to the destination Database, according to the naming scheme adopted for the Diff file.
+
+For more info about the DB-diff naming scheme, see the *"Phase-0"* section below.
+
+Assuming the DB-Diff files are in place and ready to be applied (either locally, remotely or both - it doesn't matter), simply launch the dedicated Cap task from the _Main_ app root directory:
+
+```
+$ ROLES=app cap ocean_master remote:db_diff_apply
+```
+
+The task will first stage the changes locally, intercepting any errors and aborting in case of failure.
+
+On success, it will proceed to apply the changes to the remote server; then, it will download an updated production DB dump directly into the designated backup folder and another copy into the DB dump folder of the _Admin_ app, ready to be committed and pushed to the source repository for storage.
+
+99% of the times this Capistrano task does not need the server to be put into maintenance mode.
+
+
+***
+
+
+## Local/manual DB-Diff apply (`db:remote:sql_dump` + `db:remote:dump_upload` combo)
+
+In case the DB structure has to be updated or edited somehow, this is the way to go.
+
+This method can be used for applying any previously serialized pending changes (in DB-Diff files, see section below), or to manually edit the DB for anything that needs to be changed.
+
+This essentially resolves into:
+
+1. putting the remote server into maintenance mode with the dedicated Cap task (`remote:maintenance_on`);
+
+2. downloading an updated production DB dump (`db:remote:sql_dump`);
+
+3. rebuild locally the production DB from the dump with the dedicated _Admin_ Rake task;
+
+4. edit manually the production DB / apply any pending changes (actual "DB-diff apply" local phase);
+
+5. commit & push the updated dumps to the _Admin_ repo;
+
+6. upload the updated production DB dump to the remote server with the dedicated Cap task (`db:remote:dump_upload`).
+
+
+### Phase-0: process a list of local _DB-diff_ files, each one with specific characteristics.
 
 This is only required in case we have some "DB-diffs" to be applied, either on production, development or both DBs.
-These files allow & contain _reproducible_ transactions for the destination DBs. These "DB-diffs" should be:
+
+These files allow & contain _reproducible_ transactions for the destination DBs.
+
+These "DB-diffs" should be:
 
 - One or several _valid SQL_ files, each to be executed as an atomic query, without any special
-  assumption, except for the order of execution, given by the filename.
+  assumption, except for the order of execution, given by the file name.
 
 - Their filename should respect the naming protocol, with a single string composed of:
    - a TimeStamp (`yyyymmddhhmm`, exactly 12 digits)
@@ -35,7 +91,7 @@ These files allow & contain _reproducible_ transactions for the destination DBs.
    - a short description (preferably "underscored")
    - `.sql`
 
-- All files should be stored under the folder `(Rails.root)/db/diff.new` for them to be applied.
+- All files should be stored under the folder `(Admin app root)/db/diff.new` for them to be applied.
 
 The "DB-diffs" should be applied using the `db:diff_apply` task, launched from the root of `goggles_admin`.
 (As all "admin"-related tasks, including - especially - everything data-import related. Conversely, all deploy or Capistrano tasks can only be launched from the app root that has to be deployed.)
@@ -158,5 +214,4 @@ The "DB-diffs" should be applied using the `db:diff_apply` task, launched from t
 >   `$ RAILS_ENV=production bundle exec rake cache:rebuild user_email=<user_email> user_pwd=<user_password>`
 
 
-Eventually, run a dedicated news-feed task if the data-update requires generating any status
-update for the users.
+Eventually, post any pending data-update news on the social media accounts.
