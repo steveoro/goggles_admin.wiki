@@ -40,8 +40,8 @@ Goggles framework Wiki components:
 ## Low-level stuff:
 
 - [A collection of useful DB queries](HOWTO-db_queries)
-- [Gather/dump remote "daily diffs"](HOWTO-db-remote_daily_diff_dump)
-- [Manual DB diffs apply](HOWTO-db-manual_diffs_apply)
+- [Gather/dump remote "daily diffs"](HOWTO-db-remote_daily_diff_dump) (_OBSOLETE_)
+- [Manual DB diffs apply](HOWTO-db-manual_diffs_apply) (_OBSOLETE_)
 
 
 
