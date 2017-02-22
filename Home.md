@@ -23,7 +23,7 @@ Goggles framework Wiki components:
 - _Main client web-app_
     - **[Maintenance mode toggle](HOWTO-maintenance)**
     - **[Deploy (recurrent)](HOWTO-deployment)**, _updated: 2017-01-06_
-    - **[Deploy just the DB data ("DB rolling update")](HOWTO-db-rolling_update)**, _updated: 2016-10-31_
+    - **[Data-Deploy (auto + manual)](HOWTO-db-rolling_update)**, _updated: 2017-02-22_
     - [Use delayed_jobs with queues](HOWTO-delayed_jobs) _(Not currently in use)_
 
 - _Data-update recurrent jobs_
@@ -31,7 +31,7 @@ Goggles framework Wiki components:
     - [New academic year/seasons creation](HOWTO-new_year_seasons_creation)
     - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
     - [Data-import](HOWTO-data_import)
-    - **[DB diffs apply](HOWTO-db-manual_diffs_apply)**
+    - [Manual UGC/DB-diff apply](HOWTO-db-manual_diffs_apply) (_OBSOLETE_)
     - [Compute "50-special" ranking for CSI Championship](HOWTO-calculate_50special_ranking)
     - [Update "Goggle-Cup" data](HOWTO-update_goggle_cup)
 
