@@ -7,8 +7,8 @@
 
 - _Main client web-app_
     - **[Maintenance mode toggle](HOWTO-maintenance)**
-    - **[Deploy (recurrent)](HOWTO-deployment)**
-    - **[Deploy just the DB data ("DB rolling update")](HOWTO-db-rolling_update)**
+    - **[Recurrent Deploy (app-only)](HOWTO-deployment)**
+    - **[Data-Deploy ("DB rolling update")](HOWTO-db-rolling_update)**
 
 - _Data-update recurrent jobs_
     - ['Team-manager enable' task for an existing user](HOWTO-new_team_manager_creation)
@@ -16,6 +16,6 @@
     - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
     - [Data-import](HOWTO-data_import)
 
-    - **[DB diffs apply](HOWTO-db-manual_diffs_apply)**
+    - [Manual DB diffs apply](HOWTO-db-manual_diffs_apply)
     - [Compute "50-special" ranking for CSI Championship](HOWTO-calculate_50special_ranking)
     - [Update "Goggle-Cup" data](HOWTO-update_goggle_cup)
