@@ -1,18 +1,29 @@
 ## HOWTO: data-import steps ##
 
 ### Pre data-import: ###
-  `> zeus rake db:rebuild_from_dump`
+- Make sure the DB dumps are updated and rebuild the DBs from their dump files:
+
+  `> zeus rake db:rebuild_from_dump db:clone_to_test`
+
+  `> zeus rake db:rebuild_from_dump from=production to=production`
+
+- Download the updated FIN calendar and data files:
+
+  `> zeus rake crawler:fin_calendar_step1`
+
+  `> zeus rake crawler:fin_calendar_step2`
 
 
 ### Data-import: ###
-- use [http://0.0.0.0:3000/goggles_data_import/en/step1_status]
-    - team name analysis manual check
-    - swimmer name analysis manual check
+- Launch and browse to [Local Admin server](http://0.0.0.0:3000/)
+    - select one among the downloaded and updated results files
+    - do the team name analysis manual check if required
+    - do the swimmer name analysis manual check if required
     - phase 2: check result pages, relay & team scores & commit if ok
 
-- keep track of committed meeting id for later usage
+- keep track of committed meeting id message reported at the end, and paste it into `goggles_admin/docs/TODO-fb.txt` and `goggles_admin/docs/TODO-twitter.txt` for later "social posting" of the updated results.
 
-- integrity check:
+- Integrity check:
 
   `> zeus rake db:check_dup_badges`
 
@@ -57,7 +68,9 @@
 
 
 - *2)* IF data-import _FIN_:
-  `> ?`
+  - Update Team Best scores (TTB Scan)
+
+  - Personal Best scores (Personal Best scan)
 
 
 - *3)* IF end of season:
