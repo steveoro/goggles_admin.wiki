@@ -30,7 +30,7 @@ Goggles framework Wiki components:
     - ['Team-manager enable' task for an existing user](HOWTO-new_team_manager_creation), _updated: 2017-01-24_
     - [New academic year/seasons creation](HOWTO-new_year_seasons_creation)
     - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
-    - [Data-import](HOWTO-data_import)
+    - [Data-import](HOWTO-data_import), _updated: 2017-06-11_
     - [Compute "50-special" ranking for CSI Championship](HOWTO-calculate_50special_ranking) (_OBSOLETE_)
     - [Update "Goggle-Cup" data](HOWTO-update_goggle_cup)
 
