@@ -9,6 +9,14 @@ Each step will generate a dedicated SQL/diff dump file that has to be applied to
 
 #### _FIN Championship_
 
+If the FIN Calendar is in synch, *auto* mode can be used. Otherwise, proceed manually.
+
+_*Auto mode:*_
+
+Use the dedicated `crawler:fin_calendar_stepX` tasks to keep the FIN Calendar in synch with the remote version stored on the Federation website. (See [HOWTO: crawler/FIN Calendar](HOWTO-crawler_fin_calendar))
+
+_*Manual mode:*_
+
 - Clone a similar old season using the dedicated rake task
 - Create/update the base/reference timings table `time_standards` manually (this is the only possible way at the moment, since the data source comes from a PDF file)
 - Update manually the meetings calendar, editing all the Meeting-related information on the database (same as above, this is the only way at the moment).
