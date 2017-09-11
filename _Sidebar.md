@@ -11,6 +11,7 @@
     - **[Data-Deploy (auto + manual)](HOWTO-db-rolling_update)**
 
 - _Data-update recurrent jobs_
+    - [FIN Calendar](HOWTO crawler_fin_calendar)
     - ['Team-manager enable' task for an existing user](HOWTO-new_team_manager_creation)
     - [New academic year/seasons creation](HOWTO-new_year_seasons_creation)
     - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
