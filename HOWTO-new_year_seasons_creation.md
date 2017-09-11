@@ -1,6 +1,7 @@
 ## HOWTO: create new year seasons:
 
-This is what is needed to recreate the new seasons at the beginning of each sporting year.
+This is what it is needed to recreate a new seasons at the beginning of each sporting year.
+
 At the moment we will only consider FIN and CSI Championships-type Seasons.
 We will also track the "goggle-cups" internal championships too.
 Each step will generate a dedicated SQL/diff dump file that has to be applied to the production dump.
