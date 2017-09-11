@@ -2,10 +2,10 @@
 
 The FIN Federation currently has an online calendar that can be crawled with 3
 dedicated _admin_ rake tasks, in order to copy any changes to it into a local
-database copy of the Calendar itself (_step 1_).
+database copy of the Calendar itself. (_step1_)
 The local copy of the calendar, serialized into a dedicated DB table, is then
 used to (re-)create, update or disable any Meeting of the database accordingly.
-(_steps 2 & 3_)
+(_steps2 & step3_)
 
 Specifically, the first task will browse the web and clone or synchronize to the local
 database the copy of the calendar and report at the end anything that has changed.
@@ -154,16 +154,16 @@ Command:
   - 'output_path':    the path where the files will be stored after the crawling.
 
   - 'honor_single_update':  when 'true' (default) every Pool or City gets updated
-                      at most a single time every run or every 30 minutes, depending
-                      on which occurs first.
+    at most a single time every run or every 30 minutes, depending
+    on which occurs first.
 
-                      This is useful to ignore apparent subsequent changes found
-                      when looping amongst all the rows of a calendar. Since
-                      all values take origin from hand-written data, for instance,
-                      a pool address may be found written in several different ways
-                      even though all referring to the same address.
+    This is useful to ignore apparent subsequent changes found
+    when looping amongst all the rows of a calendar. Since
+    all values take origin from hand-written data, for instance,
+    a pool address may be found written in several different ways
+    even though all referring to the same address.
 
-                      With the default on, an update to a Pool or City row found
-                      having different values will be allowed only if the row itself
-                      will be found +updated_on+ more than 30 minutes ago. (This is
-                      the default timeout for the "single-update" feature.)
+    With the default on, an update to a Pool or City row found
+    having different values will be allowed only if the row itself
+    will be found +updated_on+ more than 30 minutes ago. (This is
+    the default timeout for the "single-update" feature.)
