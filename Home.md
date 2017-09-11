@@ -27,6 +27,7 @@ Goggles framework Wiki components:
     - [Use delayed_jobs with queues](HOWTO-delayed_jobs) _(Not currently in use)_
 
 - _Data-update recurrent jobs_
+    - [FIN Calendar](HOWTO-crawler_fin_calendar)
     - ['Team-manager enable' task for an existing user](HOWTO-new_team_manager_creation), _updated: 2017-01-24_
     - [New academic year/seasons creation](HOWTO-new_year_seasons_creation)
     - [Store text files and meeting invitations into dedicated DB fields](HOWTO-store_text_files_in_DB_fields)
