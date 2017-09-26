@@ -12,7 +12,7 @@
 
 2. Make sure that RVM [is loaded as a function in you current shell](http://rvm.io/rvm/install#2-load-rvm-into-your-shell-sessions-as-a-function):
 ```
-    $ type rvm | head -n 1
+    $ type rvm -- | head -n 1
     rvm is a function
 ```
 
