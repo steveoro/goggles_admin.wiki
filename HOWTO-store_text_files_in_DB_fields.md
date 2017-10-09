@@ -4,17 +4,22 @@
 From bash shell or any other prompt, assuming the file 'inv20141130csiprova1.doc'
 is under current directory:
 
+```
   > soffice --headless --convert-to html:"XHTML Writer File" ./inv20141130csiprova1.doc
+```
 
 
 ### Store an (X)HTML file of a _Meeting.invitation_:
 Use the rake task **db:store_meeting_invitation**:
 
   With Zeus server running (only for development DB):
+
 ```
 > zeus rake db:store_meeting_invitation meeting_id=<meeting_id> file=<path_to_file>
 ```
+
   Or:
+
 ```
 > bundle exec rake db:store_meeting_invitation meeting_id=<meeting_id> file=<path_to_file>
 ```
@@ -38,8 +43,8 @@ For more info:
 Beware of big files that may yield disconnection errors during the execution of the
 above task.
 
-** FOR IMPROVED RELAYABILITY, ALWAYS RUN EVERY THE RAKE TASK ON A LOCAL COPY OF THE REMOTE
-PRODUCTION DB, AND USE THE REMOTE UPLOAD TASK TO PERFORM THE ACTUAL UPDATE. **
+*_FOR IMPROVED RELAYABILITY, ALWAYS RUN EVERY RAKE TASK ON A LOCAL COPY OF THE REMOTE
+PRODUCTION DB, AND USE THE REMOTE UPLOAD TASK TO PERFORM THE ACTUAL UPDATE._*
 
 
 ### Store an (X)HTML file of a _Season.rules_:
