@@ -1,5 +1,6 @@
 ## HOWTO: Create queries to search db
 
+```
 -- Compare MIR counts from Prod/Dev dumps, in dual query:
 SELECT  (
         SELECT COUNT(*)
@@ -10,7 +11,6 @@ SELECT  (
         FROM   goggles_development.meeting_individual_results
      ) AS dev_mir
 FROM dual
-
 ----8<----
 
 
@@ -104,8 +104,4 @@ where s.created_at > '20150413'
 order by id desc;
 
 
-
-
-
-
-
+```
