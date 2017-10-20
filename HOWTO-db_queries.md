@@ -1,5 +1,21 @@
 ## HOWTO: Create queries to search db
 
+Enlist all entities having relationship with Team, Badge, affiliation or relay result ID:
+
+```
+SELECT DISTINCT TABLE_NAME
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE COLUMN_NAME in ('team_id', 'team_affiliation_id', 'meeting_relay_result_id', 'badge_id')
+     AND TABLE_SCHEMA='goggles_development'
+      and table_name NOT LIKE 'DATA_IMPORT_%';
+```
+
+To the result list, add also `data_import_team_aliases` which matters a lot and does not contain temporary data.
+
+
+***
+
+
 ```
 -- Compare MIR counts from Prod/Dev dumps, in dual query:
 SELECT  (
