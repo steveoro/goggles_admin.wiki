@@ -16,8 +16,9 @@ To the result list, add also `data_import_team_aliases` which matters a lot and 
 ***
 
 
+Compare MIR counts from Prod/Dev dumps, in dual query:
+
 ```
--- Compare MIR counts from Prod/Dev dumps, in dual query:
 SELECT  (
         SELECT COUNT(*)
         FROM   goggles.meeting_individual_results
@@ -27,20 +28,30 @@ SELECT  (
         FROM   goggles_development.meeting_individual_results
      ) AS dev_mir
 FROM dual
-----8<----
+```
 
 
--- Query MIRs for meeting_id
+***
+
+
+Query MIRs for meeting_id:
+
+```
 select mir.team_points, mir.id, mir.meeting_individual_points
     from meeting_individual_results mir
     join meeting_programs mp on mp.id = mir.meeting_program_id
     join meeting_events me on me.id = mp.meeting_event_id
     join meeting_sessions ms on ms.id = me.meeting_session_id
 where ms.meeting_id = 14105
+```
 
-----8<----
 
--- Query meeting for season 142
+***
+
+
+Query meeting for season 142:
+
+```
 select m.id,
   m.description,
   m.are_results_acquired,
@@ -60,11 +71,15 @@ select m.id,
 from meetings m
 where m.season_id = 142
 order by 4;
-----8<----
+```
 
 
-----8<----
--- Missing GoggleCup points
+***
+
+
+Missing GoggleCup points:
+
+```
 SELECT sn.description, t.name as team, s.complete_name as swimmer,
     m.id as meeting_id, m.code, m.header_date,
     et.code as event,
@@ -86,11 +101,15 @@ where not mir.is_disqualified
     -- and t.id = 1
     -- and s.id = 142
 order by sn.description, t.name, s.complete_name, m.header_date;
-----8<----
+```
 
 
-----8<----
--- Goggle cup details
+***
+
+
+Goggle cup details:
+
+```
 select s.complete_name, mir.goggle_cup_points, et.code as event, ms.scheduled_date, m.description
 from meeting_individual_results mir
     join swimmers s on s.id = mir.swimmer_id
@@ -106,11 +125,15 @@ where ta.must_calculate_goggle_cup
     and sn.id = 142
     and s.id = 23
 order by s.complete_name, mir.goggle_cup_points desc
-----8<----
+```
 
 
-----8<----
--- Create swimmer in GASA32
+***
+
+
+Create swimmer in GASA32:
+
+```
 select s.id, 'CSI' as tipo, s.complete_name, s.year_of_birth, gt.code as sesso, b.number as csi, '' as fin, '' as ricerca, t.name as csi_team
 from swimmers s
 	join gender_types gt on gt.id = s.gender_type_id
@@ -118,6 +141,4 @@ from swimmers s
 	join teams t on t.id = b.team_id
 where s.created_at > '20150413'
 order by id desc;
-
-
 ```
