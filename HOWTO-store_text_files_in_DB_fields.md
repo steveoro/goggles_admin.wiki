@@ -5,7 +5,7 @@ From bash shell or any other prompt, assuming the file 'inv20141130csiprova1.doc
 is under current directory:
 
 ```
-  > soffice --headless --convert-to html:"XHTML Writer File" ./inv20141130csiprova1.doc
+$> soffice --headless --convert-to html:"XHTML Writer File" ./inv20141130csiprova1.doc
 ```
 
 
@@ -16,13 +16,13 @@ Use the rake task **db:store_meeting_manifest**:
   With Zeus server running (only for development DB):
 
 ```
-> zeus rake db:store_meeting_manifest meeting_id=<meeting_id> file=<path_to_file> warm_up=<warm_up_time_as_string> begin=<begin_time_as_string>
+$> zeus rake db:store_meeting_manifest meeting_id=<meeting_id> file=<path_to_file> warm_up=<warm_up_time_as_string> begin=<begin_time_as_string>
 ```
 
   Or:
 
 ```
-> bundle exec rake db:store_meeting_manifest meeting_id=<meeting_id> file=<path_to_file> warm_up=<warm_up_time_as_string> begin=<begin_time_as_string>
+$> bundle exec rake db:store_meeting_manifest meeting_id=<meeting_id> file=<path_to_file> warm_up=<warm_up_time_as_string> begin=<begin_time_as_string>
 ```
 
 For the remote upload of meeting invitations/manifests, use the dedicated `cap` task `remote:db_store_manifest`.
@@ -37,7 +37,7 @@ This does almost everything in one step directly on the remote server, given an 
 
 For more info:
 ```
-> cap -D remote:db_store_manifest
+$> cap -D remote:db_store_manifest
 ```
 
 
@@ -48,13 +48,13 @@ Use the `rake` task **db:store_season_rules**.
 With Zeus server running, launch:
 
 ```
-> zeus rake db:store_season_rules season_id=<season_id> file=<path_to_file>
+$> zeus rake db:store_season_rules season_id=<season_id> file=<path_to_file>
 ```
 
   Or:
 
 ```
-> bundle exec rake db:store_season_rules season_id=<season_id> file=<path_to_file>
+$> bundle exec rake db:store_season_rules season_id=<season_id> file=<path_to_file>
 ```
 
 This task is currently available only as a _local_ `rake` task for the _Main_ app. It can be launched on the remote _production_ server only using the _remote rake_ `cap` task.
