@@ -14,7 +14,7 @@ Goggles framework Wiki components:
 - [Generic Dev & TDD environment setup](HOWTO-dev-generic_dev_environment) covers basic set-up and workflow for contributing developers.
 - [Git usage](HOWTO-dev-git) enlists some of the most common usages for git, as well as some more difficult to remember.
 - [Ruby version Manager, RVM](HOWTO-dev-RVM), because managing different projects and repos without a version manager would be really messy.
-- [Guard & Zeus setup and usage](HOWTO-dev-Guard_and_Zeus), which together allow a quick, continuous running suite of tests/specs in the background.
+- [Guard & Spring or Zeus setup and usage](HOWTO-dev-Guard_and_Zeus), which together allow a quick, continuous running suite of tests/specs in the background.
 - [Supporting Rails tasks](HOWTO-dev-rake) describes some of the additional rake/rails tasks that we use for internal management automation.
 
 
