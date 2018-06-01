@@ -207,22 +207,36 @@ Assuming we have this commit history tree:
 Now, suppose we want to "rebase" the commit history to commit "D", setting it as new "root" of the commit tree, while completely pruning the rest.
 The best thing to do, is to create a temp, orphan branch with the contents of the commit, merging it to master, and then clean out everything.
 
+```bash
+   # Create a new branch with D's content:
+   # (Checkout to the status of the git repo at commit <D-sha1>; creating a branch named "temp")
+$> git checkout --orphan temp <D-sha1>
+
+   # Create a new commit that is to be the new root commit
+$> git commit -m "new root commit due to rebase and cleanup"
+
+   # Rebase the part of history from <D-sha1> & everything else onto the temp branch:
+$> git rebase --onto temp <D-sha1> master
+
+   # Rebase will checkout automatically to "master" with the above command; we can clean up dead branch:
+$> git branch -d temp
+
+   # To keep up the repo in good shape:
+$> git prune --progress       # delete all the objects w/o references
+$> git gc --aggressive        # aggressively collect garbage; may take a lot of time on large repos
+
+   # Force push the changes to the remote origin: (WARNING: this is destructive and will erase remote history)
+$> git push -f
 ```
-      # create a new branch with D's content:
-    $ git checkout --orphan temp <D-sha1>
-    $ git commit
 
-      # rebase everything else onto the temp branch:
-    $ git rebase --onto temp <D-sha1> master
+Alternatively to the previous `prune` and `gc` commands, to erase and clean-up the latests log entries, you can issue also the following
 
-      # clean up dead branch:
-    $ git checkout master
-    $ git branch -d temp
-
-      # remove PERMANENTLY from the log history everything up until now:
-    $ git reflog expire --expire=now --all
-    $ git gc --prune=now
+```bash
+   # Remove PERMANENTLY from the log history everything up until now:
+$> git reflog expire --expire=now --all
+$> git gc --prune=now
 ```
+
 
 
 #### _EXOTIC:_ Step-by-step: create a new 'goggles_dev' repo from scratch using another repo/branch
