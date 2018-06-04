@@ -302,7 +302,7 @@ $> git gc --prune=now
 
 
 
-#### _EXOTIC:_ Step-by-step: create a new 'goggles_dev' repo from scratch using another repo/branch
+### _EXOTIC:_ Step-by-step: create a new 'goggles_dev' repo from scratch using another repo/branch
 
 Suppose we need to create a brand new 'goggles_dev', based upon the current HEAD revision
 of the branch 'goggles_web/my_branch' (different repo, different branch).
