@@ -20,12 +20,22 @@ We won't go through all the basics here. so, point your browsers to:
 For instance, `clone`, `remote`, `push`, `branch`, `merge` or whatever.
 
 
+
+***
+
+
+
 ### _BASICS:_ Clone a repo
 
 This will create a local copy of the remote repo, already linked to the correct remote
 origin in `<https_github_url>`:
 
     $ git clone <https_github_url>
+
+
+
+***
+
 
 
 ### _BASICS:_ Pull a new, remote branch (non-existing locally):
@@ -39,12 +49,22 @@ $ git checkout -b <local_branch_name> origin/<remote_branch_name>
 ```
 
 
+
+***
+
+
+
 ### _BASICS:_ Stage everything & commit
 
 To add everything to staging area (before commit):
 
     $ git add .
     $ git commit -m <my_awesome_but_meaningful_message>
+
+
+
+***
+
 
 
 ### _BASICS:_ create & push to _remote_ _tracking_ branches
@@ -77,11 +97,19 @@ Either the branch already exists (let's say, case **B**) or it has to be created
 
 
 
+***
+
+
+
 ### _BASICS:_ Push your commits to the correct origin
 
 Assuming we have a remote origin `origin`, to push the `master` branch onto the remote server, simply do a:
 
     $ git push -u origin master
+
+
+
+***
 
 
 
@@ -107,6 +135,10 @@ To enlist all the stored stashes, use `$ git stash list`.
 To erase just a single stash, use `$ git stash drop <stash_id>`.
 
 To clear all the stash area, use `$ git stash clear`.
+
+
+
+***
 
 
 
@@ -147,6 +179,10 @@ Exit with "q" and push the committed changes.
 
 
 
+***
+
+
+
 ### _ADVANCED:_ overwrite `master` branch with another containing a new reference implementation
 
 Assuming `master` and `new_implementation` are local branches already synchronized with their remote counterpart,
@@ -170,6 +206,10 @@ Then push the changes to remote.
 
 
 
+***
+
+
+
 ### _DANGEROUS:_ Delete a local or remote branch (**DESTRUCTIVE!**)
 
 To delete a _local_ branch
@@ -188,6 +228,10 @@ For git v. 1.5+
 For git v. 1.7+
 
     `$ git push origin --delete remote_branch_name`
+
+
+
+***
 
 
 
@@ -251,6 +295,10 @@ Alternatively to the previous `prune` and `gc` commands, to erase and clean-up t
 $> git reflog expire --expire=now --all
 $> git gc --prune=now
 ```
+
+
+
+***
 
 
 
