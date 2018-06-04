@@ -191,6 +191,21 @@ For git v. 1.7+
 
 
 
+### _DANGEROUS:_ reset local changes in case of a wrong, unsuccessful merge or other mistakes
+
+Do not use this in case of any "rightful" merge that has resulted in merge conflicts.
+Use this only when the remote origin has been `rebase`d due to history editing.
+
+```
+    # Reset local changes:
+$> git reset --hard
+
+    # Force a rebase while pulling:
+$> git pull --rebase
+```
+
+
+
 ***
 
 
