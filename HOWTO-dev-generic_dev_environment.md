@@ -7,22 +7,28 @@ This document describes the typical working environment for any contributing dev
 
 The typical Dev machine is a Linux box connected to the net, with the latest version of Git, capable of SSH'ing for remote access (push to GitHub repos) and compiling sources using the development packages required by the projects' bundle rebuild (whenever needed).
 
-To have a usable and configured machine you need:
+To have a usable and configured machine you need these steps:
 
 
-0. Your favorite editor / IDE (duh!). Steve personally recommends either [Aptana Studio](http://www.aptana.com/products/studio3/download.html) or [Atom](https://atom.io/). But even Vim can work flawlessly. [(Vim for Rubist)](https://masteruby.github.io/productivity-booster/2014/05/02/vim-plugins-for-ruby.html#.U8_Sb6YQ8xs)
+*1.* Your favorite editor / IDE. Steve personally recommends either [Aptana Studio](http://www.aptana.com/products/studio3/download.html) or [Atom](https://atom.io/). But even Vim can work flawlessly. [(Vim for Rubist)](https://masteruby.github.io/productivity-booster/2014/05/02/vim-plugins-for-ruby.html#.U8_Sb6YQ8xs)
 
-1. Install MariaDB or MySQL from your chosen distro packaging solution.
+*2.* Install `git-lfs` to handle large files directly from [this .gz file](https://github.com/git-lfs/git-lfs/releases/download/v2.4.2/git-lfs-linux-amd64-2.4.2.tar.gz).
 
-2. Install [RVM, for managing multiple Ruby bundles](HOWTO-dev-RVM)
+*2.1* To install `git-lfs`, run with root privileges the install script in the downloaded file: `$> sudo ./install.sh`
 
-3. Install [Zeus + Guard](HOWTO-dev-Guard_and_Zeus)
+*2.2* Run `$> git lfs install` to actually install the additional git client. For more info: [here: offical page](https://git-lfs.github.com/), [here: docs](https://github.com/git-lfs/git-lfs/tree/master/docs) or [here: video intro](https://www.youtube.com/watch?v=uLR1RNqJ1Mw).
 
-4. Check-out/clone the repo for each project. Open a console in a parent dir (e.g. `projects`) that will hold all the required projects, and type: `git clone <REPO_URL>`
+*3.* Install MariaDB or MySQL from your chosen distro packaging solution. (This depends on your distro.)
 
-5. `cd` to project directory, so that RVM will automatically select the correct bundle for the current console
+*4.* Install [RVM, for managing multiple Ruby bundles](HOWTO-dev-RVM)
 
-6. Remember to launch any task or related activity directly from the project root (`zeus start`, `./runguard`, ...)
+*5.* Install [Zeus + Guard](HOWTO-dev-Guard_and_Zeus)
+
+*6.* Check-out/clone the repo for each project. Open a console in a parent dir (e.g. `projects`) that will hold all the required projects, and type: `git clone <REPO_URL>`
+
+*7.* `cd` to project directory, so that RVM will automatically select the correct bundle for the current console
+
+*8.* Remember to launch any task or related activity directly from the project root (`zeus start`, `./runguard`, ...)
 
 
 Each project has its own configuration. Hidden files will tell RVM which version of Ruby & which set of gems needs to be used.
