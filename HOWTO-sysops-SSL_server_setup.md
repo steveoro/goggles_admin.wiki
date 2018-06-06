@@ -15,6 +15,7 @@ Giving the 2 or 3 files stored locally before the deploy, our `deploy:setup` Cap
 
 
 ### References:
+- [Create a Let's Encrypt SSL certificate](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
 - [Apache2 HTTPS setup with Passenger](http://blog.miloot.com/blog/2013/10/25/how-to-setup-apache-with-passanger-plus-https-and-rails/)
 - [Using Passenger with optional SSL](http://makandracards.com/makandra/549-using-passenger-for-development-with-optional-ssl)
 - [Rackspace: generating a CSR Certificate Request](https://support.rackspace.com/how-to/generate-a-csr-with-openssl/)
@@ -25,24 +26,71 @@ Giving the 2 or 3 files stored locally before the deploy, our `deploy:setup` Cap
 
 
 
-## Scripted setup:
+## Setup for a semi-automatic certificate from "Let's Encrypt":
 
-Assuming the server on which the certificate does not have any previous SSL certificate to be renewed, what follows is the setup procedure from scratch.
-If a previous SSL certificate has already been obtained on the same machine, allegedly the CSR Certificate request file to send to the SSL cert provider should be the same (so keep this file safe somewhere).
+Follow step-by-step procedure at [How To Secure Apache with Let's Encrypt on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04).
+
+Basically, you need to install their client ("Certbot") which will handle most of the details.
+The client is in frequent development, so installing directly from the repository is almost mandatory.
+
+```bash
+$> sudo add-apt-repository ppa:certbot/certbot
+$> sudo apt-get update
+$> sudo apt-get install python-certbot-apache
+```
+
+Use `certbot` to define a base domain (_master-goggles.org_) and an alternative
+domain (_www.master-goggles.org_), and follow the interactive procedure:
+
+
+```bash
+$> sudo certbot --apache -d master-goggles.org -d www.master-goggles.org
+```
+
+If you have multiple virtual hosts, you should run certbot once for each to generate a new certificate
+for each. You can distribute multiple domains and subdomains across your virtual hosts in any way.
+
+When the installation is finished, you should be able to find the generated certificate files at `/etc/letsencrypt/live`.
+You can check that the installation of the new certificate has been successful, by
+checking `https://www.ssllabs.com/ssltest/analyze.html?d=master-goggles.org&latest` (only for the base domain).
+
+**Let’s Encrypt certificates only last for 90 days.**
+
+However, the certbot package we installed takes care of this for us by running `certbot` renew twice a day
+via a `systemd` timer. On non-systemd distributions this functionality is provided by a cron script
+placed in /etc/cron.d.
+The task runs twice daily and will renew any certificate that's within thirty days of expiration.
+
+To test the renewal process, you can do a dry run with `certbot`: `sudo certbot renew --dry-run`.
+
+If you see no errors, you're all set. When necessary, Certbot will renew your certificates and reload
+Apache to pick up the changes. If the automated renewal process ever fails, Let’s Encrypt will send a
+message to the email you specified, warning you when your certificate is about to expire.
+
+
+
+## Scripted/manual setup for a 3rd-party certificate from a Cert.Authority:
+
+Assuming the server on which the certificate does not have any previous SSL certificate to be renewed,
+what follows is the setup procedure from scratch.
+
+If a previous SSL certificate has already been obtained on the same machine,
+allegedly the CSR Certificate request file to send to the SSL cert provider should be the same
+(so keep this file safe somewhere).
 
 
 ### 1. Private Server Key generation
 
 Generate the private key at 2048 bit for the remote server by typing:
 
-    $ root@europametal:/etc/apache2/cert# openssl genrsa -out ./mailcoding.com.key 2048
+    $ root@master-goggles:/etc/apache2/cert# openssl genrsa -out ./master-goggles.org.key 2048
     Generating RSA private key, 2048 bit long modulus
     ...+++
     ...........................................................................................................................................................................+++
     e is 65537 (0x10001)
 
 
-    $ root@europametal:/etc/apache2/cert# cat mailcoding.com.key
+    $ root@master-goggles:/etc/apache2/cert# cat master-goggles.org.key
     -----BEGIN RSA PRIVATE KEY-----
     MIIEowIBAAKCAQEAs9XFSA8MvOT8WS6Bqp961/92uB0X4ucRRFZXcCSFwPSWIKVm
         [...snip...]
@@ -55,7 +103,7 @@ Generate the private key at 2048 bit for the remote server by typing:
 
 Generate a CSR certificate request by typing:
 
-    $ root@europametal:/etc/apache2/cert# openssl req -new -sha256 -key ./mailcoding.com.key -out ./mailcoding.com.csr
+    $ root@master-goggles:/etc/apache2/cert# openssl req -new -sha256 -key ./master-goggles.org.key -out ./master-goggles.org.csr
     You are about to be asked to enter information that will be incorporated
     into your certificate request.
     What you are about to enter is what is called a Distinguished Name or a DN.
@@ -66,18 +114,18 @@ Generate a CSR certificate request by typing:
     Country Name (2 letter code) [AU]:IT
     State or Province Name (full name) [Some-State]:Modena
     Locality Name (eg, city) []:Modena
-    Organization Name (eg, company) [Internet Widgits Pty Ltd]:Mailcoding Srl
+    Organization Name (eg, company) [Internet Widgits Pty Ltd]:B1C Ltd.
     Organizational Unit Name (eg, section) []:
-    Common Name (e.g. server FQDN or YOUR name) []:www.mailcoding.com
-    Email Address []:info@mailcoding.com
+    Common Name (e.g. server FQDN or YOUR name) []:www.master-goggles.org
+    Email Address []:info@master-goggles.org
 
     Please enter the following 'extra' attributes
     to be sent with your certificate request
     A challenge password []:
-    An optional company name []:Mailcoding Srl
+    An optional company name []:B1C Ltd.
 
 
-    $ root@europametal:/etc/apache2/cert# cat mailcoding.com.csr
+    $ root@master-goggles:/etc/apache2/cert# cat master-goggles.org.csr
     -----BEGIN CERTIFICATE REQUEST-----
     MIIC7jCCAdYCAQAwgYkxCzAJBgNVBAYTAklUMQ8wDQYDVQQIDAZNb2RlbmExDzAN
         [...snip...]
@@ -90,11 +138,11 @@ Generate a CSR certificate request by typing:
 
 Perform a verification of the generated CSR certificate by typing:
 
-    $ root@europametal:/etc/apache2/cert# openssl req -noout -text -in ./mailcoding.com.csr
+    $ root@master-goggles:/etc/apache2/cert# openssl req -noout -text -in ./master-goggles.org.csr
     Certificate Request:
         Data:
             Version: 0 (0x0)
-            Subject: C=IT, ST=Modena, L=Modena, O=Mailcoding Srl, CN=www.mailcoding.com/emailAddress=info@mailcoding.com
+            Subject: C=IT, ST=Miami, L=Miami, O=B1C Ltd., CN=www.master-goggles.org/emailAddress=info@master-goggles.org
             Subject Public Key Info:
                 Public Key Algorithm: rsaEncryption
                     Public-Key: (2048 bit)
@@ -120,7 +168,7 @@ As a backup strategy, copy the 2 certificates locally on the deploy workstation 
 
 _[Local]_
 
-    $ cd ~/projects/mailcoding.docs/.secrets_and_sensible_stuff/SSL_certs
+    $ cd ~/projects/b1c.docs/.secrets_and_sensible_stuff/SSL_certs
     $ scp root@<REMOTE_SERVER_IP>:/etc/apache2/cert/* .
 
 Copy the contents of just the public CSR certificate request file and paste them in the form for the renewal request.
@@ -157,13 +205,13 @@ Make sure the Apache `autoindex` module is disabled, or HTTP traffic will show i
 Make sure there an Apache2 section for permanent redirect in its configuration, to redirect all insecure traffic to the secured 443 port:
 (This is also currently added automatically by the Capistrano recipe.)
 
------8<----- [vi /etc/apache2/enabled-sites/mailcoding.conf]
+-----8<----- [vi /etc/apache2/enabled-sites/master-goggles.conf]
 
     # [...]
 
     <VirtualHost *:80>
-        ServerName www.mailcoding.com
-        Redirect permanent / https://www.mailcoding.com/
+        ServerName www.master-goggles.org
+        Redirect permanent / https://www.master-goggles.org/
      </VirtualHost>
 
      # [...]
@@ -181,6 +229,7 @@ If everything is ok, restart Apache service to switch to the newly generated con
 
 In case of errors, check both the error log files (web server & app server):
 - Apache2: typically, `$ tail /var/log/apache2/error.log -n 50`
-- Passenger/Rails: typically, `$ tail /var/www/mailcoding.com/current/log/error.log -n 50`
+- Passenger/Rails: typically, `$ tail /var/www/master-goggles.org/current/log/error.log -n 50`
 
-If everything is properly configured, by requesting something like "http://www.mailcoding.com/users/sign_in" you should find yourself redirected to "https://www.mailcoding.com/users/sign_in" instead.
+If everything is properly configured, by requesting something like "http://www.master-goggles.org/users/sign_in" you should find
+yourself redirected to "https://www.master-goggles.org/users/sign_in" instead.

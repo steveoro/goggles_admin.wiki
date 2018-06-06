@@ -51,6 +51,7 @@ Goggles framework Wiki components:
 - [SSH keys setup](HOWTO-sysops-ssh_keys)
 - [GPG keys setup](HOWTO-sysops-gpg_keys)
 - [Log analysis](HOWTO-sysops-log_analysis)
+- [SSL certificate setup](HOWTO-sysops-SSL_server_setup)
 
  _WARNING: EVERYTHING DOWN BELOW NEEDS AN UPDATE. RE-CHECK INFO SOURCES AND UPDATE IT_
 
