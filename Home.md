@@ -67,3 +67,9 @@ Goggles framework Wiki components:
     8. ["Cold" deploy, recurrent deploys & "finishing touches"](HOWTO-sysops-step_by_step_full_server_setup#cold_deploy)
     9. [Crontab, recurrent job setup](HOWTO-sysops-crontab)
    10. [Monit, process monitoring](HOWTO-sysops-monit)
+
+
+
+## SysOps / misc / additional topics:
+
+- [NVM, NodeJS & YARN install & setup](HOWTO-sysops-install_setup_NVM_Node_YARN)
