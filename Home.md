@@ -22,9 +22,9 @@ Goggles framework Wiki components:
 
 - _Main client web-app_
     - **[Maintenance mode toggle](HOWTO-maintenance)**
-    - **[Deploy (recurrent)](HOWTO-deployment)**, _updated: 2017-01-06_
+    - **[Deploy (recurrent)](HOWTO-deployment)**, _updated: 2018-08-07_
     - **[Data-Deploy (auto + manual)](HOWTO-db-rolling_update)**, _updated: 2017-02-22_
-    - [Use delayed_jobs with queues](HOWTO-delayed_jobs) _(Not currently in use)_
+    - [Use DelayedJob w/ Monit checking](HOWTO-delayed_jobs), _updated: 2018-08-07_
 
 - _Data-update recurrent jobs_
     - [FIN Calendar](HOWTO-crawler_fin_calendar)
@@ -53,7 +53,7 @@ Goggles framework Wiki components:
 - [Log analysis](HOWTO-sysops-log_analysis)
 - [SSL certificate setup](HOWTO-sysops-SSL_server_setup)
 
- _WARNING: EVERYTHING DOWN BELOW NEEDS AN UPDATE. RE-CHECK INFO SOURCES AND UPDATE IT_
+ _WARNING: MOST OF THE STUFF DOWN BELOW NEEDS AN UPDATE. RE-CHECK INFO SOURCES AND UPDATE IT_
 
 - [Full server setup](HOWTO-sysops-step_by_step_full_server_setup), step-by-step guide
     1. installation ["essentials"](HOWTO-sysops-server_setup_step_01)
@@ -66,7 +66,7 @@ Goggles framework Wiki components:
     7. [_Passenger_ install & config](HOWTO-sysops-server_setup_step_07) (as actual app server)
     8. ["Cold" deploy, recurrent deploys & "finishing touches"](HOWTO-sysops-step_by_step_full_server_setup#cold_deploy)
     9. [Crontab, recurrent job setup](HOWTO-sysops-crontab)
-   10. [Monit, process monitoring](HOWTO-sysops-monit)
+   10. [Monit, process monitoring](HOWTO-sysops-monit), _updated: 2018-08-07_
 
 
 

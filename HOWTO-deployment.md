@@ -10,6 +10,7 @@ Always exclude the DB role when deploying because it's not currently possibile t
 connect through _ssh_ to the DB Server (which is an Amazon RDS instance).
 
 
+
 ### PLEASE NOTE that the current Capistrano script will _NEVER_ do a db:rebuild_from_dump at the end of the deploy task!
 
   => Use the standard **`deploy`** task to deploy a new version of the app, whenever the source code changes.
@@ -25,6 +26,10 @@ For instance, do something like this:
 ```
 $ cap ocean_master db:remote:dump_upload from=/home/steve/Projects_AptanaS3/goggles_admin/db/dump/production.sql.bz2
 ```
+
+The deploy cap script will take care of handling most of the related stuff automatically,
+including toggling on & off Monit & DelayedJob.
+
 
 
 #### Typical synopsis, step by step:

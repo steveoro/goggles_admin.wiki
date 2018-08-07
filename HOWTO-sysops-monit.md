@@ -1,4 +1,5 @@
 # HOWTO: install & configure Monit on Ubuntu
+
 Install & configure Monit for checking MongoDB/web server status.
 
 - see: [D.O. tutorial on Monit](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-monit)
@@ -8,6 +9,7 @@ Install & configure Monit for checking MongoDB/web server status.
 
 
 ### Install:
+
 Install vim to edit config files (otherwise, use "nano" editor):
 
     > sudo apt-get install vim
@@ -26,7 +28,20 @@ Add monit to the startup scripts:
 
 
 #### Edit config file:
-Update the configuration file, and setup the processes that needs to be monitored (web server, DB server, whatever...)
+
+_(Update 20180807)_ Currently, there's a dedicated Capistrano task that creates
+the required configuration after a correct Monit installation.
+
+```
+  > cap <DEPLOY_ENV_NAME> monit:deploy_config
+```
+
+This will copy (with overwrite) to the specified `DEPLOY_ENV_NAME` the required
+additional service configuration for the current app. (Typically, it will add checking
+for MySQL, Apache, Memory usage & DelayedJob services.)
+
+To fine tune the configuration file, and setup any additional services that are in need
+of monitoring (any other web server, additional DB server, whatever...) use:
 
     > sudo vim /etc/monit/monitrc
 
@@ -53,6 +68,7 @@ Some misc command examples.
 
 
 #### Setup for resource monitoring
+
 Config. setup for resource monitoring:
 
 _----8<----_[`> vi /etc/monit/monitrc`]_----8<----_
@@ -69,6 +85,7 @@ _----8<----_
 
 
 #### Setup for Apache2 monitoring
+
 Config. setup for Apache2 monitoring:
 
 _----8<----_[`> vi /etc/monit/monitrc`]_----8<----_
@@ -84,6 +101,7 @@ _----8<----_
 
 
 #### Setup for NGinx monitoring
+
 Config. setup for NGinx monitoring:
 
 _----8<----_[`> vi /etc/monit/monitrc`]_----8<----_
@@ -99,6 +117,7 @@ _----8<----_
 
 
 #### Test config. file syntax
+
 Useful after each modify to the config file:
 
     > monit -t
