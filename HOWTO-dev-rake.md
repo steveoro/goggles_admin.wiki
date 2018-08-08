@@ -10,6 +10,24 @@ All rake tasks should be invoked from the root of the `goggles_admin` project. W
 (This is the suggested approach. Although, it is also possible to lauch them even from the _core_ engine, prefixing each task name with the namespace `app:`, or from the main client project using their names as it is for most of the enlisted tasks. The tasks will run out of the `admin` context flawlessly but only if certain conditions are met - like the existance of a specific DB dump in a required folder structure.)
 
 
+## `JOBS` (ActiveJob additional utilies)
+
+Beside the standard `jobs:clear`, `jobs:work` (start a background process for job queue checking
+and keep it polling), `jobs:workoff` (start a background process for job queue clearing
+and then exit) and `jobs:check[max_age]` (launch a process for job queue checking and exit with error status
+if any jobs older than max_age seconds haven't been attempted yet), we added a simple,
+dedicated status report:
+
+```
+  > rails jobs:status
+```
+
+The queue backend is DelayedJob and most of the actual process management actions
+(start/stop/restart) should be done typically using the dedicated `bin/delayed_job` bash command,
+which supports also command line arguments for specifying the queue involved.
+
+
+
 ## `DB` (Database maintenance)
 
 This namespace includes all maintenance tasks related to _GogglesCore_ models
@@ -150,7 +168,7 @@ If the development database has been modified, a `db:clone_to_test` will be exec
 at the end to ensure that also the test DB is up-to-date.
 
 
-##### Options: 
+##### Options:
 
     - `rebuild`: [<0>|1]
 
