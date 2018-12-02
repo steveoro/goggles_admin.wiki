@@ -3,6 +3,11 @@
 This document describes the typical working environment for any contributing developer and the expected work-flow.
 
 
+## Most up-to-date Reference:
+
+- [Install Rails on Ubuntu](https://gorails.com/setup/ubuntu/18.10)
+
+
 ## Setup Checklist
 
 The typical Dev machine is a Linux box connected to the net, with the latest version of Git, capable of SSH'ing for remote access (push to GitHub repos) and compiling sources using the development packages required by the projects' bundle rebuild (whenever needed).
