@@ -8,8 +8,7 @@ This guide assumes that the machine running the DB server instance and the web-a
 
 ## References:
 
-- [Ubuntu 14 LAMP server](https://www.digitalocean.com/community/tutorials/how-to-launch-your-site-on-a-new-ubuntu-14-04-server-with-lamp-sftp-and-dns)
-- [Ubuntu 14 initial server setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-14-04)
+- [Ubuntu 18 LAMP server setup](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-ubuntu-18-04)
 - [Capistrano docs](http://capistranorb.com/)
 
 
