@@ -1,3 +1,7 @@
+**THIS WIKI REFERS ONLY TO LEGACY VERSIONS 6 AND BELOW**
+
+:arrow_right: _PLEASE REFER TO [Current GogglesDB Wiki](https://github.com/steveoro/goggles_db/wiki) for versions 7+_ :arrow_left:
+
 # Index
 
 Goggles framework Wiki components:
